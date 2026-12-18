@@ -1,0 +1,32 @@
+[
+  {
+    "studentId": "S2024001",
+    "name": "张晓明",
+    "idNumber": "110101200601011238",
+    "phone": "13800138000",
+    "email": "zhangxm@example.com",
+    "className": "高二（1）班",
+    "tags": ["学习稳定", "数学优势", "英语待提升"],
+    "remark": "近期学习状态稳定。"
+  },
+  {
+    "studentId": "S2024002",
+    "name": "李雨桐",
+    "idNumber": "110101200602022234",
+    "phone": "13900139000",
+    "email": "liyt@example.net",
+    "className": "高二（2）班",
+    "tags": ["阅读积极", "文科优势", "实验待加强"],
+    "remark": "课堂参与度较高。"
+  },
+  {
+    "studentId": "S2024003",
+    "name": "王梓航",
+    "idNumber": "110101200603033345",
+    "phone": "13700137000",
+    "email": "wangzh@example.org",
+    "className": "高一（3）班",
+    "tags": ["运动积极", "团队协作", "作业需跟进"],
+    "remark": "建议关注作业提交情况。"
+  }
+]

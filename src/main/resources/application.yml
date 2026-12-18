@@ -1,0 +1,65 @@
+server:
+  port: 4399
+
+spring:
+  application:
+    name: ai-agent-mid-platform
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+rag:
+  agent:
+    provider: deepseek
+    default-system-prompt: "你是简洁、可靠的 AI 助手；不知道答案时应明确说明，不得编造事实。"
+  deepseek:
+    base-url: https://api.deepseek.com
+    # 敏感配置只从环境变量读取，不在仓库中保存真实密钥。
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: deepseek-flash
+    connect-timeout: 5s
+    read-timeout: 60s
+    max-tokens: 1024
+    temperature: 0.2
+  document:
+    upload-dir: ./data/uploads
+    max-file-size: 1MB
+    chunk-size: 400
+    chunk-overlap: 80
+    allowed-extensions: [txt, md]
+    max-document-count: 100
+  retrieval:
+    top-k: 3
+    min-score: 0.08
+    vector-dimension: 256
+    max-context-chars: 4000
+  student:
+    data-file: ./data/students/students.json
+  security:
+    # 示例敏感词可按开发环境需要调整，命中后请求不会发送给模型。
+    sensitive-words: [敏感词示例, 赌博网站, 爆炸物制作]
+  logging:
+    directory: ./logs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  config: classpath:logback-spring.xml
+  level:
+    root: INFO
+    com.example.aiplatform: DEBUG
